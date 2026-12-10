@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../services/firebase_service.dart';
+import 'package:jp_wellness/core/utils/app_snack.dart';
 
 class TherapistsController extends GetxController {
   final FirebaseAdminService _firebaseService = Get.find<FirebaseAdminService>();
@@ -49,7 +50,7 @@ class TherapistsController extends GetxController {
     if (confirmed == true) {
       try {
         await _firebaseService.approveTherapist(therapistId);
-        Get.snackbar(
+        showAppSnack(
           'Success',
           'Therapist approved successfully',
           snackPosition: SnackPosition.BOTTOM,
@@ -57,7 +58,7 @@ class TherapistsController extends GetxController {
           colorText: Colors.white,
         );
       } catch (e) {
-        Get.snackbar(
+        showAppSnack(
           'Error',
           'Failed to approve therapist',
           snackPosition: SnackPosition.BOTTOM,
@@ -92,7 +93,7 @@ class TherapistsController extends GetxController {
     if (confirmed == true) {
       try {
         await _firebaseService.rejectTherapist(therapistId);
-        Get.snackbar(
+        showAppSnack(
           'Success',
           'Therapist rejected',
           snackPosition: SnackPosition.BOTTOM,
@@ -100,7 +101,7 @@ class TherapistsController extends GetxController {
           colorText: Colors.white,
         );
       } catch (e) {
-        Get.snackbar(
+        showAppSnack(
           'Error',
           'Failed to reject therapist',
           snackPosition: SnackPosition.BOTTOM,
@@ -135,7 +136,7 @@ class TherapistsController extends GetxController {
     if (confirmed == true) {
       try {
         await _firebaseService.deleteTherapist(therapistId);
-        Get.snackbar(
+        showAppSnack(
           'Success',
           'Therapist deleted successfully',
           snackPosition: SnackPosition.BOTTOM,
@@ -143,7 +144,7 @@ class TherapistsController extends GetxController {
           colorText: Colors.white,
         );
       } catch (e) {
-        Get.snackbar(
+        showAppSnack(
           'Error',
           'Failed to delete therapist',
           snackPosition: SnackPosition.BOTTOM,

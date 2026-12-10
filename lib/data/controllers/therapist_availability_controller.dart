@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 
 import '../../core/models/data_models.dart';
 import 'user_controller.dart';
+import 'package:jp_wellness/core/utils/app_snack.dart';
 
 /// Weekly working days for a therapist. Stored on the therapist's user
 /// document as `workingDays: {Mon: true, ...}` plus `isAvailable`, and checked
@@ -70,14 +71,14 @@ class AvailabilityController extends GetxController {
         'isAvailable': isAvailable.value,
         'updatedAt': FieldValue.serverTimestamp(),
       });
-      Get.snackbar(
+      showAppSnack(
         'Success',
         'Availability saved successfully!',
         snackPosition: SnackPosition.BOTTOM,
         duration: const Duration(seconds: 2),
       );
     } catch (e) {
-      Get.snackbar(
+      showAppSnack(
         'Error',
         'Could not save availability. Please try again.',
         snackPosition: SnackPosition.BOTTOM,

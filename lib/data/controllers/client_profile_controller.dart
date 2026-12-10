@@ -9,6 +9,7 @@ import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:jp_wellness/data/controllers/user_controller.dart';
 
 import '../../core/models/data_models.dart';
+import 'package:jp_wellness/core/utils/app_snack.dart';
 
 class ClientProfileController extends GetxController {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
@@ -80,7 +81,7 @@ class ClientProfileController extends GetxController {
         populateFields();
       }
     } catch (e) {
-      Get.snackbar(
+      showAppSnack(
         'Error',
         'Failed to load profile: ${e.toString()}',
         snackPosition: SnackPosition.BOTTOM,
@@ -121,7 +122,7 @@ class ClientProfileController extends GetxController {
       profile.value!.notificationsEnabled = value;
     } catch (e) {
       notificationsEnabled.value = previous;
-      Get.snackbar('Error', 'Could not update notification settings',
+      showAppSnack('Error', 'Could not update notification settings',
           snackPosition: SnackPosition.BOTTOM);
     }
   }
@@ -133,7 +134,7 @@ class ClientProfileController extends GetxController {
     final uid = profile.value?.uid;
     if (uid == null || value.isEmpty) return;
     if (savedAddresses.contains(value)) {
-      Get.snackbar('Already saved', 'This address is already in your list',
+      showAppSnack('Already saved', 'This address is already in your list',
           snackPosition: SnackPosition.BOTTOM);
       return;
     }
@@ -144,7 +145,7 @@ class ClientProfileController extends GetxController {
       profile.value!.savedAddresses = [...savedAddresses, value];
       profile.refresh();
     } catch (e) {
-      Get.snackbar('Error', 'Could not save the address',
+      showAppSnack('Error', 'Could not save the address',
           snackPosition: SnackPosition.BOTTOM);
     }
   }
@@ -160,7 +161,7 @@ class ClientProfileController extends GetxController {
           savedAddresses.where((a) => a != address).toList();
       profile.refresh();
     } catch (e) {
-      Get.snackbar('Error', 'Could not remove the address',
+      showAppSnack('Error', 'Could not remove the address',
           snackPosition: SnackPosition.BOTTOM);
     }
   }
@@ -229,7 +230,7 @@ class ClientProfileController extends GetxController {
 
       userController.setUserData(name: nameController.text.toString(), role: 'client', uid: profile.value!.uid);
 
-      Get.snackbar(
+      showAppSnack(
         'Success',
         'Profile updated successfully',
         snackPosition: SnackPosition.BOTTOM,
@@ -239,7 +240,7 @@ class ClientProfileController extends GetxController {
 
       Get.back(); // Return to profile screen
     } catch (e) {
-      Get.snackbar(
+      showAppSnack(
         'Error',
         'Failed to update profile: ${e.toString()}',
         snackPosition: SnackPosition.BOTTOM,
@@ -253,15 +254,15 @@ class ClientProfileController extends GetxController {
 
   bool validateForm() {
     if (nameController.text.trim().isEmpty) {
-      Get.snackbar('Validation Error', 'Name is required');
+      showAppSnack('Validation Error', 'Name is required');
       return false;
     }
     if (emailController.text.trim().isEmpty) {
-      Get.snackbar('Validation Error', 'Email is required');
+      showAppSnack('Validation Error', 'Email is required');
       return false;
     }
     if (!GetUtils.isEmail(emailController.text.trim())) {
-      Get.snackbar('Validation Error', 'Please enter a valid email');
+      showAppSnack('Validation Error', 'Please enter a valid email');
       return false;
     }
     return true;

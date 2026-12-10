@@ -68,7 +68,7 @@
 //       }
 //     } catch (e) {
 //       print(e.toString());
-//       Get.snackbar(
+//       showAppSnack(
 //         'Error',
 //         'Failed to load profile: ${e.toString()}',
 //         snackPosition: SnackPosition.BOTTOM,
@@ -130,7 +130,7 @@
 //
 //       profile.value = updatedProfile;
 //
-//       Get.snackbar(
+//       showAppSnack(
 //         'Success',
 //         'Profile updated successfully',
 //         snackPosition: SnackPosition.BOTTOM,
@@ -138,7 +138,7 @@
 //         colorText: Colors.white,
 //       );
 //     } catch (e) {
-//       Get.snackbar(
+//       showAppSnack(
 //         'Error',
 //         'Failed to update profile: ${e.toString()}',
 //         snackPosition: SnackPosition.BOTTOM,
@@ -152,23 +152,23 @@
 //
 //   bool validateForm() {
 //     if (nameController.text.trim().isEmpty) {
-//       Get.snackbar('Validation Error', 'Name is required');
+//       showAppSnack('Validation Error', 'Name is required');
 //       return false;
 //     }
 //     if (bioController.text.trim().isEmpty) {
-//       Get.snackbar('Validation Error', 'Bio is required');
+//       showAppSnack('Validation Error', 'Bio is required');
 //       return false;
 //     }
 //     if (yearsController.text.trim().isEmpty || int.tryParse(yearsController.text) == null) {
-//       Get.snackbar('Validation Error', 'Valid years of experience is required');
+//       showAppSnack('Validation Error', 'Valid years of experience is required');
 //       return false;
 //     }
 //     if (radiusController.text.trim().isEmpty || int.tryParse(radiusController.text) == null) {
-//       Get.snackbar('Validation Error', 'Valid service radius is required');
+//       showAppSnack('Validation Error', 'Valid service radius is required');
 //       return false;
 //     }
 //     if (selectedMassageTypes.isEmpty) {
-//       Get.snackbar('Validation Error', 'Select at least one massage type');
+//       showAppSnack('Validation Error', 'Select at least one massage type');
 //       return false;
 //     }
 //     return true;
@@ -181,6 +181,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import '../../core/models/data_models.dart';
+import 'package:jp_wellness/core/utils/app_snack.dart';
 
 class TherapistProfileController extends GetxController {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
@@ -246,7 +247,7 @@ class TherapistProfileController extends GetxController {
       }
     } catch (e) {
       print(e.toString());
-      Get.snackbar(
+      showAppSnack(
         'Error',
         'Failed to load profile: ${e.toString()}',
         snackPosition: SnackPosition.BOTTOM,
@@ -326,7 +327,7 @@ class TherapistProfileController extends GetxController {
 
       profile.value = updatedProfile;
 
-      Get.snackbar(
+      showAppSnack(
         'Success',
         'Profile updated successfully',
         snackPosition: SnackPosition.BOTTOM,
@@ -334,7 +335,7 @@ class TherapistProfileController extends GetxController {
         colorText: Colors.white,
       );
     } catch (e) {
-      Get.snackbar(
+      showAppSnack(
         'Error',
         'Failed to update profile: ${e.toString()}',
         snackPosition: SnackPosition.BOTTOM,
@@ -348,27 +349,27 @@ class TherapistProfileController extends GetxController {
 
   bool validateForm() {
     if (nameController.text.trim().isEmpty) {
-      Get.snackbar('Validation Error', 'Name is required');
+      showAppSnack('Validation Error', 'Name is required');
       return false;
     }
     if (bioController.text.trim().isEmpty) {
-      Get.snackbar('Validation Error', 'Bio is required');
+      showAppSnack('Validation Error', 'Bio is required');
       return false;
     }
     if (yearsController.text.trim().isEmpty || int.tryParse(yearsController.text) == null) {
-      Get.snackbar('Validation Error', 'Valid years of experience is required');
+      showAppSnack('Validation Error', 'Valid years of experience is required');
       return false;
     }
     if (radiusController.text.trim().isEmpty || int.tryParse(radiusController.text) == null) {
-      Get.snackbar('Validation Error', 'Valid service radius is required');
+      showAppSnack('Validation Error', 'Valid service radius is required');
       return false;
     }
     if (selectedMassageTypes.isEmpty) {
-      Get.snackbar('Validation Error', 'Select at least one massage type');
+      showAppSnack('Validation Error', 'Select at least one massage type');
       return false;
     }
     if (pricingMap.isEmpty) {
-      Get.snackbar('Validation Error', 'Add at least one pricing option');
+      showAppSnack('Validation Error', 'Add at least one pricing option');
       return false;
     }
     return true;

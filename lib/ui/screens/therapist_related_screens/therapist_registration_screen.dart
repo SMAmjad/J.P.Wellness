@@ -657,6 +657,7 @@ import 'package:get/get.dart';
 import 'package:jp_wellness/core/utils/colors.dart';
 
 import '../../../data/controllers/therapist_registration_controller.dart';
+import 'package:jp_wellness/core/utils/app_snack.dart';
 
 // Therapist Signup Screen
 class TherapistSignupScreen extends StatelessWidget {
@@ -1472,7 +1473,7 @@ class TherapistSignupScreen extends StatelessWidget {
           ElevatedButton(
             onPressed: () {
               if (durationController.text.isEmpty || priceController.text.isEmpty) {
-                Get.snackbar(
+                showAppSnack(
                   'Error',
                   'Please fill in all fields',
                   snackPosition: SnackPosition.BOTTOM,
@@ -1486,7 +1487,7 @@ class TherapistSignupScreen extends StatelessWidget {
               final price = int.tryParse(priceController.text.trim());
 
               if (price == null || price <= 0) {
-                Get.snackbar(
+                showAppSnack(
                   'Error',
                   'Please enter a valid price',
                   snackPosition: SnackPosition.BOTTOM,
@@ -1497,7 +1498,7 @@ class TherapistSignupScreen extends StatelessWidget {
               }
 
               if (controller.pricingMap.containsKey(duration)) {
-                Get.snackbar(
+                showAppSnack(
                   'Error',
                   'This duration already exists',
                   snackPosition: SnackPosition.BOTTOM,
@@ -1508,7 +1509,7 @@ class TherapistSignupScreen extends StatelessWidget {
               }
 
               if (controller.pricingMap.length >= 4) {
-                Get.snackbar(
+                showAppSnack(
                   'Error',
                   'Maximum 4 pricing options allowed',
                   snackPosition: SnackPosition.BOTTOM,
@@ -1520,7 +1521,7 @@ class TherapistSignupScreen extends StatelessWidget {
 
               controller.addPricing(duration, price);
               Get.back();
-              Get.snackbar(
+              showAppSnack(
                 'Success',
                 'Pricing added successfully',
                 snackPosition: SnackPosition.BOTTOM,
@@ -1588,7 +1589,7 @@ class TherapistSignupScreen extends StatelessWidget {
           ElevatedButton(
             onPressed: () {
               if (durationController.text.isEmpty || priceController.text.isEmpty) {
-                Get.snackbar(
+                showAppSnack(
                   'Error',
                   'Please fill in all fields',
                   snackPosition: SnackPosition.BOTTOM,
@@ -1602,7 +1603,7 @@ class TherapistSignupScreen extends StatelessWidget {
               final price = int.tryParse(priceController.text.trim());
 
               if (price == null || price <= 0) {
-                Get.snackbar(
+                showAppSnack(
                   'Error',
                   'Please enter a valid price',
                   snackPosition: SnackPosition.BOTTOM,
@@ -1613,7 +1614,7 @@ class TherapistSignupScreen extends StatelessWidget {
               }
 
               if (duration != currentDuration && controller.pricingMap.containsKey(duration)) {
-                Get.snackbar(
+                showAppSnack(
                   'Error',
                   'This duration already exists',
                   snackPosition: SnackPosition.BOTTOM,
@@ -1625,7 +1626,7 @@ class TherapistSignupScreen extends StatelessWidget {
 
               controller.updatePricing(currentDuration, duration, price);
               Get.back();
-              Get.snackbar(
+              showAppSnack(
                 'Success',
                 'Pricing updated successfully',
                 snackPosition: SnackPosition.BOTTOM,

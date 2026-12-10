@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../services/firebase_service.dart';
+import 'package:jp_wellness/core/utils/app_snack.dart';
 
 class ClientsController extends GetxController {
   final FirebaseAdminService _firebaseService = Get.find<FirebaseAdminService>();
@@ -50,7 +51,7 @@ class ClientsController extends GetxController {
     if (confirmed == true) {
       try {
         await _firebaseService.deleteClient(clientId);
-        Get.snackbar(
+        showAppSnack(
           'Success',
           'Client deleted successfully',
           snackPosition: SnackPosition.BOTTOM,
@@ -58,7 +59,7 @@ class ClientsController extends GetxController {
           colorText: Colors.white,
         );
       } catch (e) {
-        Get.snackbar(
+        showAppSnack(
           'Error',
           'Failed to delete client',
           snackPosition: SnackPosition.BOTTOM,

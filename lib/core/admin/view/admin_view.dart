@@ -420,7 +420,7 @@
 //               try {
 //                 final firebaseService = Get.find<FirebaseAdminService>();
 //                 await firebaseService.approveTherapist(therapistId);
-//                 Get.snackbar(
+//                 showAppSnack(
 //                   'Success',
 //                   'Therapist approved successfully',
 //                   snackPosition: SnackPosition.BOTTOM,
@@ -429,7 +429,7 @@
 //                 );
 //                 controller.loadStatistics();
 //               } catch (e) {
-//                 Get.snackbar(
+//                 showAppSnack(
 //                   'Error',
 //                   'Failed to approve therapist',
 //                   snackPosition: SnackPosition.BOTTOM,
@@ -466,7 +466,7 @@
 //               try {
 //                 final firebaseService = Get.find<FirebaseAdminService>();
 //                 await firebaseService.rejectTherapist(therapistId);
-//                 Get.snackbar(
+//                 showAppSnack(
 //                   'Success',
 //                   'Therapist rejected',
 //                   snackPosition: SnackPosition.BOTTOM,
@@ -475,7 +475,7 @@
 //                 );
 //                 controller.loadStatistics();
 //               } catch (e) {
-//                 Get.snackbar(
+//                 showAppSnack(
 //                   'Error',
 //                   'Failed to reject therapist',
 //                   snackPosition: SnackPosition.BOTTOM,
@@ -527,6 +527,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../../services/firebase_service.dart';
 import '../../utils/custom_widgets.dart';
 import '../controllers/admin_controller.dart';
+import 'package:jp_wellness/core/utils/app_snack.dart';
 
 class DashboardView extends StatefulWidget {
   const DashboardView({super.key});
@@ -984,7 +985,7 @@ class _DashboardViewState extends State<DashboardView> {
               try {
                 final firebaseService = Get.find<FirebaseAdminService>();
                 await firebaseService.approveTherapist(therapistId);
-                Get.snackbar(
+                showAppSnack(
                   'Success',
                   'Therapist approved successfully',
                   snackPosition: SnackPosition.BOTTOM,
@@ -993,7 +994,7 @@ class _DashboardViewState extends State<DashboardView> {
                 );
                 controller.loadStatistics();
               } catch (e) {
-                Get.snackbar(
+                showAppSnack(
                   'Error',
                   'Failed to approve therapist',
                   snackPosition: SnackPosition.BOTTOM,
@@ -1026,7 +1027,7 @@ class _DashboardViewState extends State<DashboardView> {
               try {
                 final firebaseService = Get.find<FirebaseAdminService>();
                 await firebaseService.rejectTherapist(therapistId);
-                Get.snackbar(
+                showAppSnack(
                   'Success',
                   'Therapist rejected',
                   snackPosition: SnackPosition.BOTTOM,
@@ -1035,7 +1036,7 @@ class _DashboardViewState extends State<DashboardView> {
                 );
                 controller.loadStatistics();
               } catch (e) {
-                Get.snackbar(
+                showAppSnack(
                   'Error',
                   'Failed to reject therapist',
                   snackPosition: SnackPosition.BOTTOM,

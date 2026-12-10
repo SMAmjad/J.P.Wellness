@@ -72,6 +72,7 @@ import '../../../core/models/data_models.dart';
 import 'package:jp_wellness/ui/screens/client_related_screens/book_session_screen.dart';
 import 'package:jp_wellness/data/controllers/rating_controller.dart';
 import 'package:jp_wellness/core/services/notification_service.dart';
+import 'package:jp_wellness/core/utils/app_snack.dart';
 
 class ClientSessionsController extends GetxController {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
@@ -154,7 +155,7 @@ class ClientSessionsController extends GetxController {
       sessions.value = fetchedSessions;
     } catch (e) {
       print('Error fetching sessions: $e');
-      Get.snackbar(
+      showAppSnack(
         'Error',
         'Failed to load sessions: ${e.toString()}',
         snackPosition: SnackPosition.BOTTOM,
@@ -197,7 +198,7 @@ class ClientSessionsController extends GetxController {
   /// Opens the same therapist's profile so the client can book them again.
   Future<void> rebookSession(SessionModel session) async {
     if (session.therapistId.isEmpty) {
-      Get.snackbar(
+      showAppSnack(
         'Unavailable',
         'This therapist could not be found',
         snackPosition: SnackPosition.BOTTOM,
@@ -250,7 +251,7 @@ class ClientSessionsController extends GetxController {
           );
         }
 
-        Get.snackbar(
+        showAppSnack(
           'Success',
           'Session cancelled successfully',
           backgroundColor: Colors.orange,
@@ -260,7 +261,7 @@ class ClientSessionsController extends GetxController {
 
         await fetchSessions();
       } catch (e) {
-        Get.snackbar(
+        showAppSnack(
           'Error',
           'Failed to cancel session: ${e.toString()}',
           backgroundColor: Colors.red,

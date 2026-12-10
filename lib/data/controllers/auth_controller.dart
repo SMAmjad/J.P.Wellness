@@ -4,6 +4,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 
 import '../../core/services/auth_service.dart';
 import '../../core/utils/custom_widgets.dart';
+import 'package:jp_wellness/core/utils/app_snack.dart';
 
 class AuthController extends GetxController {
   final FirebaseAuth _auth = FirebaseAuth.instance;
@@ -26,7 +27,7 @@ class AuthController extends GetxController {
   }
 
   void _error(String message) {
-    Get.snackbar(
+    showAppSnack(
       'Error',
       message,
       snackPosition: SnackPosition.BOTTOM,
@@ -96,7 +97,7 @@ class AuthController extends GetxController {
 
     try {
       await _auth.sendPasswordResetEmail(email: email);
-      Get.snackbar(
+      showAppSnack(
         'Email sent',
         'Check $email for a link to reset your password',
         snackPosition: SnackPosition.BOTTOM,

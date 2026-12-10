@@ -18,6 +18,7 @@ import 'package:jp_wellness/ui/screens/therapist_related_screens/therapist_list_
 import 'package:jp_wellness/ui/screens/therapist_related_screens/therapist_profie_screen.dart';
 
 import 'core/services/auth_service.dart';
+import 'core/utils/app_snack.dart';
 import 'core/services/firebase_service.dart';
 import 'core/services/notification_service.dart';
 import 'data/controllers/user_controller.dart';
@@ -29,13 +30,16 @@ void main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
-  // Send crashes to Firebase Crashlytics in release builds.
-  await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(!kDebugMode);
-  FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
-  PlatformDispatcher.instance.onError = (error, stack) {
-    FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
-    return true;
-  };
+  // Send crashes to Firebase Crashlytics in release builds. In debug builds
+  // the default handlers stay, so errors are printed to the console.
+  await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(kReleaseMode);
+  if (kReleaseMode) {
+    FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
+    PlatformDispatcher.instance.onError = (error, stack) {
+      FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+      return true;
+    };
+  }
 
   // Let Flutter draw behind system bars
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
@@ -73,6 +77,7 @@ class JpWellnessApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       title: 'JP Wellness',
+      scaffoldMessengerKey: appMessengerKey,
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),

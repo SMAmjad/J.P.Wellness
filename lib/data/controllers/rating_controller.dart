@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import '../../core/models/data_models.dart';
 import '../../core/services/notification_service.dart';
 import 'client_session_controller.dart';
+import 'package:jp_wellness/core/utils/app_snack.dart';
 
 /// Lets a client rate a finished session. The rating is stored on the booking
 /// itself, and the therapist's average rating on their user document is
@@ -27,7 +28,7 @@ class RatingController extends GetxController {
 
   Future<void> submitFeedback() async {
     if (rating.value == 0) {
-      Get.snackbar(
+      showAppSnack(
         'Rating Required',
         'Please select a rating',
         snackPosition: SnackPosition.BOTTOM,
@@ -59,7 +60,7 @@ class RatingController extends GetxController {
       }
 
       Get.back();
-      Get.snackbar(
+      showAppSnack(
         'Thank you!',
         'Your feedback has been submitted',
         snackPosition: SnackPosition.BOTTOM,
@@ -67,7 +68,7 @@ class RatingController extends GetxController {
         colorText: Colors.white,
       );
     } catch (e) {
-      Get.snackbar(
+      showAppSnack(
         'Error',
         'Could not submit your rating. Please try again.',
         snackPosition: SnackPosition.BOTTOM,

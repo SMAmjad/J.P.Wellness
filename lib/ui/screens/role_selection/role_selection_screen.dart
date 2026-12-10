@@ -52,7 +52,7 @@ class RoleSelectionScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 16),
                     Image.asset(
-                      'assets/icons/app_icon.png',
+                      'assets/images/logo.png',
                       height: 140,
                       width: 140,
                       semanticLabel: 'JP Wellness',

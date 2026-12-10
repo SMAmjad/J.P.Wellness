@@ -9,6 +9,7 @@ import '../../../core/services/notification_service.dart';
 import '../../../data/controllers/therapist_availability_controller.dart';
 import '../../../data/controllers/user_controller.dart';
 import '../../widgets/bottom_nav_bar.dart';
+import 'package:jp_wellness/core/utils/app_snack.dart';
 
 // Models
 // class TherapistDetails {
@@ -101,7 +102,7 @@ class TherapistProfileSessionController extends GetxController {
         print('fetchTherapist else chla hai');
       }
     } catch (e) {
-      Get.snackbar('Error', 'Failed to load therapist details');
+      showAppSnack('Error', 'Failed to load therapist details');
     } finally {
       isLoading.value = false;
     }
@@ -243,7 +244,7 @@ class BookSessionController extends GetxController {
 
       final problem = await _checkSlot(bookingDateTime);
       if (problem != null) {
-        Get.snackbar(
+        showAppSnack(
           'Time not available',
           problem,
           snackPosition: SnackPosition.BOTTOM,
@@ -277,7 +278,7 @@ class BookSessionController extends GetxController {
         bookingId: bookingRef.id,
       );
 
-      Get.snackbar(
+      showAppSnack(
         'Request sent',
         'Your booking is pending until ${therapist.name} confirms it.',
         snackPosition: SnackPosition.BOTTOM,
@@ -287,7 +288,7 @@ class BookSessionController extends GetxController {
 
       Get.offAll(() => ClientHomeScreenOne());
     } catch (e) {
-      Get.snackbar(
+      showAppSnack(
         'Error',
         'Failed to create booking: ${e.toString()}',
         backgroundColor: Colors.red,
@@ -335,11 +336,11 @@ class BookSessionController extends GetxController {
 
   bool validateBooking() {
     if (selectedMassageType.value.isEmpty) {
-      Get.snackbar('Error', 'Please select a massage type');
+      showAppSnack('Error', 'Please select a massage type');
       return false;
     }
     if (locationController.text.trim().isEmpty) {
-      Get.snackbar('Error', 'Please enter a location');
+      showAppSnack('Error', 'Please enter a location');
       return false;
     }
     return true;

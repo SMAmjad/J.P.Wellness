@@ -96,7 +96,7 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        webImageWidget('assets/icons/app_icon.png', height: 150, width: 150),
+                        webImageWidget('assets/images/logo.png', height: 150, width: 150),
                         Container(width: double.infinity,)
                       ],
                     ),

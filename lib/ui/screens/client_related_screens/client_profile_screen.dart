@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/utils/custom_widgets.dart';
 import '../../../data/controllers/client_profile_controller.dart';
 import '../../widgets/bottom_nav_bar.dart';
+import 'package:jp_wellness/core/utils/app_snack.dart';
 
 // Client Profile Screen
 class ClientProfileScreen extends StatelessWidget {
@@ -266,7 +267,7 @@ void showHelpAndSupport() {
             final opened = await launchUrl(uri);
             if (!opened) {
               Get.back();
-              Get.snackbar('No email app', 'Please write to $kSupportEmail',
+              showAppSnack('No email app', 'Please write to $kSupportEmail',
                   snackPosition: SnackPosition.BOTTOM);
             }
           },
@@ -294,7 +295,7 @@ void showChangePasswordDialog(ClientProfileController controller) {
     saving.value = false;
     if (error.value == null) {
       Get.back();
-      Get.snackbar('Password changed', 'Use your new password next time you log in',
+      showAppSnack('Password changed', 'Use your new password next time you log in',
           snackPosition: SnackPosition.BOTTOM,
           backgroundColor: Colors.green,
           colorText: Colors.white);
@@ -476,7 +477,7 @@ class ClientEditProfileScreen extends StatelessWidget {
                       child: GestureDetector(
                         onTap: () {
                           // Implement image picker
-                          Get.snackbar('Info', 'Image picker functionality');
+                          showAppSnack('Info', 'Image picker functionality');
                         },
                         child: Container(
                           padding: const EdgeInsets.all(8),

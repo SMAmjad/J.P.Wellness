@@ -377,7 +377,7 @@ class _ClientHomeScreenTwoState extends State<ClientHomeScreenTwo> {
             children: [
               // Logo
               Image.asset(
-                'assets/icons/app_icon.png', // Add your logo
+                'assets/images/logo.png', // Add your logo
                 height: 80,
                 errorBuilder: (context, error, stackTrace) {
                   return Container(

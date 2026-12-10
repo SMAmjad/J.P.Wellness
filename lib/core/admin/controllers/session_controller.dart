@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../services/firebase_service.dart';
+import 'package:jp_wellness/core/utils/app_snack.dart';
 
 class SessionsController extends GetxController {
   final FirebaseAdminService _firebaseService = Get.find<FirebaseAdminService>();
@@ -29,7 +30,7 @@ class SessionsController extends GetxController {
   Future<void> updateSessionStatus(String sessionId, String newStatus, String sessionInfo) async {
     try {
       await _firebaseService.updateSessionStatus(sessionId, newStatus);
-      Get.snackbar(
+      showAppSnack(
         'Success',
         'Session status updated to $newStatus',
         snackPosition: SnackPosition.BOTTOM,
@@ -37,7 +38,7 @@ class SessionsController extends GetxController {
         colorText: Colors.white,
       );
     } catch (e) {
-      Get.snackbar(
+      showAppSnack(
         'Error',
         'Failed to update session status',
         snackPosition: SnackPosition.BOTTOM,
@@ -69,7 +70,7 @@ class SessionsController extends GetxController {
     if (confirmed == true) {
       try {
         await _firebaseService.deleteSession(sessionId);
-        Get.snackbar(
+        showAppSnack(
           'Success',
           'Session deleted successfully',
           snackPosition: SnackPosition.BOTTOM,
@@ -77,7 +78,7 @@ class SessionsController extends GetxController {
           colorText: Colors.white,
         );
       } catch (e) {
-        Get.snackbar(
+        showAppSnack(
           'Error',
           'Failed to delete session',
           snackPosition: SnackPosition.BOTTOM,

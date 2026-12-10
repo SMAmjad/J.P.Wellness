@@ -94,7 +94,7 @@
 //
 //       if (image != null) {
 //         licenseFile.value = File(image.path);
-//         Get.snackbar(
+//         showAppSnack(
 //           'Success',
 //           'License document selected',
 //           snackPosition: SnackPosition.BOTTOM,
@@ -103,7 +103,7 @@
 //         );
 //       }
 //     } catch (e) {
-//       Get.snackbar(
+//       showAppSnack(
 //         'Error',
 //         'Failed to pick license file',
 //         snackPosition: SnackPosition.BOTTOM,
@@ -125,7 +125,7 @@
 //
 //       if (image != null) {
 //         insuranceFile.value = File(image.path);
-//         Get.snackbar(
+//         showAppSnack(
 //           'Success',
 //           'Insurance document selected',
 //           snackPosition: SnackPosition.BOTTOM,
@@ -134,7 +134,7 @@
 //         );
 //       }
 //     } catch (e) {
-//       Get.snackbar(
+//       showAppSnack(
 //         'Error',
 //         'Failed to pick insurance file',
 //         snackPosition: SnackPosition.BOTTOM,
@@ -149,7 +149,7 @@
 //     try {
 //       bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
 //       if (!serviceEnabled) {
-//         Get.snackbar(
+//         showAppSnack(
 //           'Error',
 //           'Location services are disabled',
 //           snackPosition: SnackPosition.BOTTOM,
@@ -163,7 +163,7 @@
 //       if (permission == LocationPermission.denied) {
 //         permission = await Geolocator.requestPermission();
 //         if (permission == LocationPermission.denied) {
-//           Get.snackbar(
+//           showAppSnack(
 //             'Error',
 //             'Location permissions are denied',
 //             snackPosition: SnackPosition.BOTTOM,
@@ -190,7 +190,7 @@
 //         '${place.street}, ${place.locality}, ${place.administrativeArea}, ${place.postalCode}';
 //       }
 //
-//       Get.snackbar(
+//       showAppSnack(
 //         'Success',
 //         'Location detected',
 //         snackPosition: SnackPosition.BOTTOM,
@@ -198,7 +198,7 @@
 //         colorText: Colors.white,
 //       );
 //     } catch (e) {
-//       Get.snackbar(
+//       showAppSnack(
 //         'Error',
 //         'Failed to get location',
 //         snackPosition: SnackPosition.BOTTOM,
@@ -269,7 +269,7 @@
 //   Future<void> signUpTherapist() async {
 //     // Validate fields
 //     if (fullNameController.text.isEmpty) {
-//       Get.snackbar('Error', 'Full name is required',
+//       showAppSnack('Error', 'Full name is required',
 //           snackPosition: SnackPosition.BOTTOM,
 //           backgroundColor: Colors.red,
 //           colorText: Colors.white);
@@ -278,7 +278,7 @@
 //
 //     final emailError = validateEmail(emailController.text);
 //     if (emailError != null) {
-//       Get.snackbar('Error', emailError,
+//       showAppSnack('Error', emailError,
 //           snackPosition: SnackPosition.BOTTOM,
 //           backgroundColor: Colors.red,
 //           colorText: Colors.white);
@@ -287,7 +287,7 @@
 //
 //     final phoneError = validatePhone(phoneController.text);
 //     if (phoneError != null) {
-//       Get.snackbar('Error', phoneError,
+//       showAppSnack('Error', phoneError,
 //           snackPosition: SnackPosition.BOTTOM,
 //           backgroundColor: Colors.red,
 //           colorText: Colors.white);
@@ -295,7 +295,7 @@
 //     }
 //
 //     if (addressController.text.isEmpty) {
-//       Get.snackbar('Error', 'Address is required',
+//       showAppSnack('Error', 'Address is required',
 //           snackPosition: SnackPosition.BOTTOM,
 //           backgroundColor: Colors.red,
 //           colorText: Colors.white);
@@ -303,7 +303,7 @@
 //     }
 //
 //     if (serviceRadiusController.text.isEmpty) {
-//       Get.snackbar('Error', 'Service radius is required',
+//       showAppSnack('Error', 'Service radius is required',
 //           snackPosition: SnackPosition.BOTTOM,
 //           backgroundColor: Colors.red,
 //           colorText: Colors.white);
@@ -311,7 +311,7 @@
 //     }
 //
 //     if (yearsOfExperienceController.text.isEmpty) {
-//       Get.snackbar('Error', 'Years of experience is required',
+//       showAppSnack('Error', 'Years of experience is required',
 //           snackPosition: SnackPosition.BOTTOM,
 //           backgroundColor: Colors.red,
 //           colorText: Colors.white);
@@ -319,7 +319,7 @@
 //     }
 //
 //     if (selectedMassageTypes.isEmpty) {
-//       Get.snackbar('Error', 'Please select at least one massage type',
+//       showAppSnack('Error', 'Please select at least one massage type',
 //           snackPosition: SnackPosition.BOTTOM,
 //           backgroundColor: Colors.red,
 //           colorText: Colors.white);
@@ -327,7 +327,7 @@
 //     }
 //
 //     // if (licenseFile.value == null) {
-//     //   Get.snackbar('Error', 'Please upload license document',
+//     //   showAppSnack('Error', 'Please upload license document',
 //     //       snackPosition: SnackPosition.BOTTOM,
 //     //       backgroundColor: Colors.red,
 //     //       colorText: Colors.white);
@@ -335,7 +335,7 @@
 //     // }
 //     //
 //     // if (insuranceFile.value == null) {
-//     //   Get.snackbar('Error', 'Please upload insurance document',
+//     //   showAppSnack('Error', 'Please upload insurance document',
 //     //       snackPosition: SnackPosition.BOTTOM,
 //     //       backgroundColor: Colors.red,
 //     //       colorText: Colors.white);
@@ -344,7 +344,7 @@
 //
 //     final passwordError = validatePassword(passwordController.text);
 //     if (passwordError != null) {
-//       Get.snackbar('Error', passwordError,
+//       showAppSnack('Error', passwordError,
 //           snackPosition: SnackPosition.BOTTOM,
 //           backgroundColor: Colors.red,
 //           colorText: Colors.white);
@@ -352,7 +352,7 @@
 //     }
 //
 //     if (passwordController.text != confirmPasswordController.text) {
-//       Get.snackbar('Error', 'Passwords do not match',
+//       showAppSnack('Error', 'Passwords do not match',
 //           snackPosition: SnackPosition.BOTTOM,
 //           backgroundColor: Colors.red,
 //           colorText: Colors.white);
@@ -404,7 +404,7 @@
 //       // Update display name
 //       await userCredential.user!.updateDisplayName(fullNameController.text.trim());
 //
-//       Get.snackbar(
+//       showAppSnack(
 //         'Success',
 //         'Registration submitted! Your account will be reviewed by admin.',
 //         snackPosition: SnackPosition.BOTTOM,
@@ -431,7 +431,7 @@
 //       } else if (e.code == 'invalid-email') {
 //         message = 'Invalid email address';
 //       }
-//       Get.snackbar(
+//       showAppSnack(
 //         'Error',
 //         message,
 //         snackPosition: SnackPosition.BOTTOM,
@@ -440,7 +440,7 @@
 //       );
 //     } catch (e) {
 //       print('Error ${e.toString()}');
-//       Get.snackbar(
+//       showAppSnack(
 //         'Error',
 //         'Failed to create account: ${e.toString()}',
 //         snackPosition: SnackPosition.BOTTOM,
@@ -465,6 +465,7 @@ import 'dart:io';
 import 'package:jp_wellness/core/utils/image_to_base64.dart';
 
 import 'package:jp_wellness/ui/screens/therapist_related_screens/therapist_dashboard_screen.dart';
+import 'package:jp_wellness/core/utils/app_snack.dart';
 
 // Therapist Signup Controller
 class TherapistSignupController extends GetxController {
@@ -569,7 +570,7 @@ class TherapistSignupController extends GetxController {
 
       if (image != null) {
         licenseFile.value = File(image.path);
-        Get.snackbar(
+        showAppSnack(
           'Success',
           'License document selected',
           snackPosition: SnackPosition.BOTTOM,
@@ -578,7 +579,7 @@ class TherapistSignupController extends GetxController {
         );
       }
     } catch (e) {
-      Get.snackbar(
+      showAppSnack(
         'Error',
         'Failed to pick license file',
         snackPosition: SnackPosition.BOTTOM,
@@ -600,7 +601,7 @@ class TherapistSignupController extends GetxController {
 
       if (image != null) {
         insuranceFile.value = File(image.path);
-        Get.snackbar(
+        showAppSnack(
           'Success',
           'Insurance document selected',
           snackPosition: SnackPosition.BOTTOM,
@@ -609,7 +610,7 @@ class TherapistSignupController extends GetxController {
         );
       }
     } catch (e) {
-      Get.snackbar(
+      showAppSnack(
         'Error',
         'Failed to pick insurance file',
         snackPosition: SnackPosition.BOTTOM,
@@ -624,7 +625,7 @@ class TherapistSignupController extends GetxController {
     try {
       bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
       if (!serviceEnabled) {
-        Get.snackbar(
+        showAppSnack(
           'Error',
           'Location services are disabled',
           snackPosition: SnackPosition.BOTTOM,
@@ -638,7 +639,7 @@ class TherapistSignupController extends GetxController {
       if (permission == LocationPermission.denied) {
         permission = await Geolocator.requestPermission();
         if (permission == LocationPermission.denied) {
-          Get.snackbar(
+          showAppSnack(
             'Error',
             'Location permissions are denied',
             snackPosition: SnackPosition.BOTTOM,
@@ -665,7 +666,7 @@ class TherapistSignupController extends GetxController {
         '${place.street}, ${place.locality}, ${place.administrativeArea}, ${place.postalCode}';
       }
 
-      Get.snackbar(
+      showAppSnack(
         'Success',
         'Location detected',
         snackPosition: SnackPosition.BOTTOM,
@@ -673,7 +674,7 @@ class TherapistSignupController extends GetxController {
         colorText: Colors.white,
       );
     } catch (e) {
-      Get.snackbar(
+      showAppSnack(
         'Error',
         'Failed to get location',
         snackPosition: SnackPosition.BOTTOM,
@@ -729,7 +730,7 @@ class TherapistSignupController extends GetxController {
   Future<void> signUpTherapist() async {
     // Validate fields
     if (fullNameController.text.isEmpty) {
-      Get.snackbar('Error', 'Full name is required',
+      showAppSnack('Error', 'Full name is required',
           snackPosition: SnackPosition.BOTTOM,
           backgroundColor: Colors.red,
           colorText: Colors.white);
@@ -738,7 +739,7 @@ class TherapistSignupController extends GetxController {
 
     final emailError = validateEmail(emailController.text);
     if (emailError != null) {
-      Get.snackbar('Error', emailError,
+      showAppSnack('Error', emailError,
           snackPosition: SnackPosition.BOTTOM,
           backgroundColor: Colors.red,
           colorText: Colors.white);
@@ -747,7 +748,7 @@ class TherapistSignupController extends GetxController {
 
     final phoneError = validatePhone(phoneController.text);
     if (phoneError != null) {
-      Get.snackbar('Error', phoneError,
+      showAppSnack('Error', phoneError,
           snackPosition: SnackPosition.BOTTOM,
           backgroundColor: Colors.red,
           colorText: Colors.white);
@@ -755,7 +756,7 @@ class TherapistSignupController extends GetxController {
     }
 
     if (addressController.text.isEmpty) {
-      Get.snackbar('Error', 'Address is required',
+      showAppSnack('Error', 'Address is required',
           snackPosition: SnackPosition.BOTTOM,
           backgroundColor: Colors.red,
           colorText: Colors.white);
@@ -763,7 +764,7 @@ class TherapistSignupController extends GetxController {
     }
 
     if (double.tryParse(serviceRadiusController.text.trim()) == null) {
-      Get.snackbar('Error', 'Enter the service radius as a number (e.g. 10)',
+      showAppSnack('Error', 'Enter the service radius as a number (e.g. 10)',
           snackPosition: SnackPosition.BOTTOM,
           backgroundColor: Colors.red,
           colorText: Colors.white);
@@ -771,7 +772,7 @@ class TherapistSignupController extends GetxController {
     }
 
     if (int.tryParse(yearsOfExperienceController.text.trim()) == null) {
-      Get.snackbar('Error', 'Enter years of experience as a whole number (e.g. 5)',
+      showAppSnack('Error', 'Enter years of experience as a whole number (e.g. 5)',
           snackPosition: SnackPosition.BOTTOM,
           backgroundColor: Colors.red,
           colorText: Colors.white);
@@ -779,7 +780,7 @@ class TherapistSignupController extends GetxController {
     }
 
     if (selectedMassageTypes.isEmpty) {
-      Get.snackbar('Error', 'Please select at least one massage type',
+      showAppSnack('Error', 'Please select at least one massage type',
           snackPosition: SnackPosition.BOTTOM,
           backgroundColor: Colors.red,
           colorText: Colors.white);
@@ -787,7 +788,7 @@ class TherapistSignupController extends GetxController {
     }
 
     if (pricingMap.isEmpty) {
-      Get.snackbar('Error', 'Please add at least one pricing option',
+      showAppSnack('Error', 'Please add at least one pricing option',
           snackPosition: SnackPosition.BOTTOM,
           backgroundColor: Colors.red,
           colorText: Colors.white);
@@ -796,7 +797,7 @@ class TherapistSignupController extends GetxController {
 
     final passwordError = validatePassword(passwordController.text);
     if (passwordError != null) {
-      Get.snackbar('Error', passwordError,
+      showAppSnack('Error', passwordError,
           snackPosition: SnackPosition.BOTTOM,
           backgroundColor: Colors.red,
           colorText: Colors.white);
@@ -804,7 +805,7 @@ class TherapistSignupController extends GetxController {
     }
 
     if (passwordController.text != confirmPasswordController.text) {
-      Get.snackbar('Error', 'Passwords do not match',
+      showAppSnack('Error', 'Passwords do not match',
           snackPosition: SnackPosition.BOTTOM,
           backgroundColor: Colors.red,
           colorText: Colors.white);
@@ -860,7 +861,7 @@ class TherapistSignupController extends GetxController {
             'uploadedAt': FieldValue.serverTimestamp(),
           });
         } catch (e) {
-          Get.snackbar(
+          showAppSnack(
             'Documents not saved',
             'Your account was created, but the license/insurance photos '
                 'could not be uploaded. Please contact support.',
@@ -869,7 +870,7 @@ class TherapistSignupController extends GetxController {
         }
       }
 
-      Get.snackbar(
+      showAppSnack(
         'Success',
         'Registration submitted! Your account will be reviewed by admin.',
         snackPosition: SnackPosition.BOTTOM,
@@ -895,7 +896,7 @@ class TherapistSignupController extends GetxController {
       } else if (e.code == 'invalid-email') {
         message = 'Invalid email address';
       }
-      Get.snackbar(
+      showAppSnack(
         'Error',
         message,
         snackPosition: SnackPosition.BOTTOM,
@@ -904,7 +905,7 @@ class TherapistSignupController extends GetxController {
       );
     } catch (e) {
       print('Error ${e.toString()}');
-      Get.snackbar(
+      showAppSnack(
         'Error',
         'Failed to create account: ${e.toString()}',
         snackPosition: SnackPosition.BOTTOM,

@@ -11,6 +11,7 @@ import 'package:jp_wellness/data/controllers/user_controller.dart';
 
 import '../../core/models/data_models.dart';
 import 'client_home_controller.dart';
+import 'package:jp_wellness/core/utils/app_snack.dart';
 
 class TherapistListController extends GetxController {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
@@ -53,7 +54,7 @@ class TherapistListController extends GetxController {
       // Sort by rating
       therapists.sort((a, b) => b.rating.compareTo(a.rating));
     } catch (e) {
-      Get.snackbar('Error', 'Failed to load therapists: ${e.toString()}');
+      showAppSnack('Error', 'Failed to load therapists: ${e.toString()}');
     } finally {
       isLoading.value = false;
     }
@@ -111,7 +112,7 @@ class TherapistListController extends GetxController {
 
       print('create Booking');
 
-      Get.snackbar(
+      showAppSnack(
         'Success',
         'Booking request sent to ${therapist.name}',
         backgroundColor: Colors.green,
@@ -121,7 +122,7 @@ class TherapistListController extends GetxController {
       Get.back(); // Return to home screen
     } catch (e) {
       print(e.toString());
-      Get.snackbar('Error', 'Failed to create booking: ${e.toString()}');
+      showAppSnack('Error', 'Failed to create booking: ${e.toString()}');
     }
   }
 }

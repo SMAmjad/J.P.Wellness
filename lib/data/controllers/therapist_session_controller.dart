@@ -155,7 +155,7 @@
 //               // Simulate API call
 //               await Future.delayed(const Duration(milliseconds: 500));
 //               sessions.removeWhere((s) => s.id == sessionId);
-//               Get.snackbar(
+//               showAppSnack(
 //                 'Success',
 //                 'Session cancelled successfully',
 //                 snackPosition: SnackPosition.BOTTOM,
@@ -178,6 +178,7 @@ import '../../ui/screens/therapist_related_screens/therapist_dashboard_screen.da
 import 'package:intl/intl.dart';
 import 'therapist_availability_controller.dart';
 import '../../core/services/notification_service.dart';
+import 'package:jp_wellness/core/utils/app_snack.dart';
 
 
 class TherapistSessionsController extends GetxController {
@@ -268,7 +269,7 @@ class TherapistSessionsController extends GetxController {
       sessions.value = fetchedSessions;
     } catch (e) {
       print('Error fetching sessions: $e');
-      Get.snackbar(
+      showAppSnack(
         'Error',
         'Failed to load sessions: ${e.toString()}',
         snackPosition: SnackPosition.BOTTOM,
@@ -336,7 +337,7 @@ class TherapistSessionsController extends GetxController {
           (s, t) => 'Your ${s.sessionType} session with $t is complete. '
               'Rate it from Booking History.');
       Get.back();
-      Get.snackbar(
+      showAppSnack(
         'Completed',
         'Session marked as completed',
         backgroundColor: Colors.blue,
@@ -345,7 +346,7 @@ class TherapistSessionsController extends GetxController {
       );
       await fetchSessions();
     } catch (e) {
-      Get.snackbar(
+      showAppSnack(
         'Error',
         'Failed to update session. Please try again.',
         backgroundColor: Colors.red,
@@ -396,7 +397,7 @@ class TherapistSessionsController extends GetxController {
       }
     }
     if (problem != null) {
-      Get.snackbar('Cannot reschedule', problem,
+      showAppSnack('Cannot reschedule', problem,
           snackPosition: SnackPosition.BOTTOM,
           backgroundColor: Colors.orange,
           colorText: Colors.white);
@@ -413,7 +414,7 @@ class TherapistSessionsController extends GetxController {
           (s, t) => '$t moved your ${s.sessionType} session to '
               '${NotificationService.when(newStart)}');
       Get.back();
-      Get.snackbar(
+      showAppSnack(
         'Rescheduled',
         'Session moved to ${DateFormat('MMM d, h:mm a').format(newStart)}',
         backgroundColor: Colors.green,
@@ -422,7 +423,7 @@ class TherapistSessionsController extends GetxController {
       );
       await fetchSessions();
     } catch (e) {
-      Get.snackbar(
+      showAppSnack(
         'Error',
         'Failed to reschedule. Please try again.',
         backgroundColor: Colors.red,
@@ -443,7 +444,7 @@ class TherapistSessionsController extends GetxController {
               '${NotificationService.when(s.date)}');
 
       Get.back(); // Close the detail screen
-      Get.snackbar(
+      showAppSnack(
         'Success',
         'Session accepted successfully',
         backgroundColor: Colors.green,
@@ -453,7 +454,7 @@ class TherapistSessionsController extends GetxController {
 
       await fetchSessions(); // Refresh the list
     } catch (e) {
-      Get.snackbar(
+      showAppSnack(
         'Error',
         'Failed to accept session: ${e.toString()}',
         backgroundColor: Colors.red,
@@ -474,7 +475,7 @@ class TherapistSessionsController extends GetxController {
               '${NotificationService.when(s.date)}. Please book another time.');
 
       Get.back(); // Close the detail screen
-      Get.snackbar(
+      showAppSnack(
         'Declined',
         'Session request declined',
         backgroundColor: Colors.orange,
@@ -484,7 +485,7 @@ class TherapistSessionsController extends GetxController {
 
       await fetchSessions(); // Refresh the list
     } catch (e) {
-      Get.snackbar(
+      showAppSnack(
         'Error',
         'Failed to decline session: ${e.toString()}',
         backgroundColor: Colors.red,
@@ -524,7 +525,7 @@ class TherapistSessionsController extends GetxController {
                 '${NotificationService.when(s.date)}');
 
         Get.back(); // Close the detail screen
-        Get.snackbar(
+        showAppSnack(
           'Success',
           'Session cancelled successfully',
           backgroundColor: Colors.orange,
@@ -534,7 +535,7 @@ class TherapistSessionsController extends GetxController {
 
         await fetchSessions(); // Refresh the list
       } catch (e) {
-        Get.snackbar(
+        showAppSnack(
           'Error',
           'Failed to cancel session: ${e.toString()}',
           backgroundColor: Colors.red,

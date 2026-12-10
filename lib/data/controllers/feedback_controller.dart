@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 
 import '../../core/models/data_models.dart';
 import 'user_controller.dart';
+import 'package:jp_wellness/core/utils/app_snack.dart';
 
 /// Therapist-side notes about clients after a finished session. Each entry is
 /// one of the therapist's completed bookings; submitting stores the note on
@@ -77,7 +78,7 @@ class FeedbackController extends GetxController {
       items.sort((a, b) => b.key.compareTo(a.key));
       feedbacks.value = items.map((e) => e.value).toList();
     } catch (e) {
-      Get.snackbar(
+      showAppSnack(
         'Error',
         'Failed to load sessions',
         snackPosition: SnackPosition.BOTTOM,
@@ -128,7 +129,7 @@ class FeedbackController extends GetxController {
   Future<void> submitFeedback() async {
     final feedback = selectedFeedback.value;
     if (feedback?.rating == null) {
-      Get.snackbar(
+      showAppSnack(
         'Error',
         'Please select a rating before submitting',
         snackPosition: SnackPosition.BOTTOM,
@@ -153,14 +154,14 @@ class FeedbackController extends GetxController {
 
       selectedFeedback.value = null;
       Get.back();
-      Get.snackbar(
+      showAppSnack(
         'Success',
         'Feedback submitted successfully!',
         snackPosition: SnackPosition.BOTTOM,
         duration: const Duration(seconds: 2),
       );
     } catch (e) {
-      Get.snackbar(
+      showAppSnack(
         'Error',
         'Could not submit feedback. Please try again.',
         snackPosition: SnackPosition.BOTTOM,

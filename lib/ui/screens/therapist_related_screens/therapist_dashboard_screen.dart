@@ -497,7 +497,7 @@
 //                     child: ElevatedButton(
 //                       onPressed: () {
 //                         // Reschedule functionality
-//                         Get.snackbar(
+//                         showAppSnack(
 //                           'Info',
 //                           'Reschedule feature coming soon',
 //                           snackPosition: SnackPosition.BOTTOM,
@@ -822,7 +822,7 @@ class TherapistDashboardScreen extends StatelessWidget {
               //     width: double.infinity,
               //     child: ElevatedButton(
               //       onPressed: () {
-              //         Get.snackbar(
+              //         showAppSnack(
               //           'Coming Soon',
               //           'Payout history feature coming soon',
               //           snackPosition: SnackPosition.BOTTOM,
@@ -1027,7 +1027,7 @@ class SessionDetailScreen extends StatelessWidget {
                       const SizedBox(height: 30),
 
                       // Logo
-                      webImageWidget('assets/icons/app_icon.png', height: 90, width: 90),
+                      webImageWidget('assets/images/logo.png', height: 90, width: 90),
 
                       const SizedBox(height: 20),
 

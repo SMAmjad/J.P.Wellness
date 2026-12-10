@@ -8,6 +8,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:jp_wellness/core/services/auth_service.dart';
 import 'package:jp_wellness/data/controllers/user_controller.dart';
 import 'package:jp_wellness/ui/screens/client_related_screens/client_home_screen.dart';
+import 'package:jp_wellness/core/utils/app_snack.dart';
 
 
 // Client Signup Controller
@@ -96,7 +97,7 @@ class ClientSignupController extends GetxController {
   //       });
   //     }
   //
-  //     Get.snackbar(
+  //     showAppSnack(
   //       'Success',
   //       'Signed in with Google successfully.',
   //       snackPosition: SnackPosition.BOTTOM,
@@ -108,7 +109,7 @@ class ClientSignupController extends GetxController {
   //
   //   } catch (e, st) {
   //     debugPrint('Google Sign in Error: $e\n$st');
-  //     Get.snackbar(
+  //     showAppSnack(
   //       'Error',
   //       'Google sign in failed: ${e.toString()}',
   //       snackPosition: SnackPosition.BOTTOM,
@@ -210,35 +211,35 @@ class ClientSignupController extends GetxController {
     final confirmPasswordError = validateConfirmPassword(confirmPasswordController.text);
 
     if (nameError != null) {
-      Get.snackbar('Error', nameError,
+      showAppSnack('Error', nameError,
           snackPosition: SnackPosition.BOTTOM,
           backgroundColor: Colors.red,
           colorText: Colors.white);
       return;
     }
     if (emailError != null) {
-      Get.snackbar('Error', emailError,
+      showAppSnack('Error', emailError,
           snackPosition: SnackPosition.BOTTOM,
           backgroundColor: Colors.red,
           colorText: Colors.white);
       return;
     }
     if (phoneError != null) {
-      Get.snackbar('Error', phoneError,
+      showAppSnack('Error', phoneError,
           snackPosition: SnackPosition.BOTTOM,
           backgroundColor: Colors.red,
           colorText: Colors.white);
       return;
     }
     if (passwordError != null) {
-      Get.snackbar('Error', passwordError,
+      showAppSnack('Error', passwordError,
           snackPosition: SnackPosition.BOTTOM,
           backgroundColor: Colors.red,
           colorText: Colors.white);
       return;
     }
     if (confirmPasswordError != null) {
-      Get.snackbar('Error', confirmPasswordError,
+      showAppSnack('Error', confirmPasswordError,
           snackPosition: SnackPosition.BOTTOM,
           backgroundColor: Colors.red,
           colorText: Colors.white);
@@ -269,7 +270,7 @@ class ClientSignupController extends GetxController {
       // Update display name
       await userCredential.user!.updateDisplayName(nameController.text.trim());
 
-      Get.snackbar(
+      showAppSnack(
         'Success',
         'Account created successfully!',
         snackPosition: SnackPosition.BOTTOM,
@@ -296,7 +297,7 @@ class ClientSignupController extends GetxController {
       } else if (e.code == 'operation-not-allowed') {
         message = 'Operation not allowed. Please contact support';
       }
-      Get.snackbar(
+      showAppSnack(
         'Error',
         message,
         snackPosition: SnackPosition.BOTTOM,
@@ -304,7 +305,7 @@ class ClientSignupController extends GetxController {
         colorText: Colors.white,
       );
     } catch (e) {
-      Get.snackbar(
+      showAppSnack(
         'Error',
         'Failed to create account: ${e.toString()}',
         snackPosition: SnackPosition.BOTTOM,
@@ -326,7 +327,7 @@ class ClientSignupController extends GetxController {
     } on SignInCancelled {
       // User closed the Google sheet.
     } catch (e) {
-      Get.snackbar(
+      showAppSnack(
         'Error',
         AuthService.messageFor(e),
         snackPosition: SnackPosition.BOTTOM,
@@ -347,7 +348,7 @@ class ClientSignupController extends GetxController {
     } on SignInCancelled {
       // User closed the Apple sheet.
     } catch (e) {
-      Get.snackbar(
+      showAppSnack(
         'Error',
         AuthService.messageFor(e),
         snackPosition: SnackPosition.BOTTOM,

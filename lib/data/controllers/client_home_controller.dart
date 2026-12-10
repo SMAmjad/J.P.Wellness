@@ -7,6 +7,7 @@ import 'package:jp_wellness/ui/screens/client_related_screens/client_home_screen
 
 import '../../core/models/data_models.dart';
 import '../../ui/screens/therapist_related_screens/therapist_list_screen.dart';
+import 'package:jp_wellness/core/utils/app_snack.dart';
 
 class ClientHomeController extends GetxController {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
@@ -93,11 +94,11 @@ class ClientHomeController extends GetxController {
   void findTherapist() {
     searchQuery.value = '';
     if (selectedMassageType.value.isEmpty) {
-      Get.snackbar('Error', 'Please select a massage type');
+      showAppSnack('Error', 'Please select a massage type');
       return;
     }
     if (selectedDate.value == null) {
-      Get.snackbar('Error', 'Please choose a date');
+      showAppSnack('Error', 'Please choose a date');
       return;
     }
 
